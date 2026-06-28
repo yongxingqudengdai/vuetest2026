@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Vue App</title>
+  <script type="text/javascript" src="../vue.js"></script>
+</head>
+
+<body>
+  <!-- 准备一个容器 -->
+  <div id="root">
+    <h2>人员列表</h2>
+    <input type="text" placeholder="请输入名字" v-model="keyWord">
+    <ul>
+      <li v-for="(p,index) of this.filpersons" :key="index">
+        {{p.name}}-{{p.age}}
+      </li>
+    </ul>
+  </div>
+
+  <script type="text/javascript">
+    Vue.config, productionTip = false
+
+    new Vue({
+      el: '#root',
+      data: {
+        keyWord: "",
+        persons: [
+          { id: '001', name: 'ABC', age: 18 },
+          { id: '002', name: 'BCA', age: 19 },
+          { id: '003', name: 'CAD', age: 10 }
+        ]
+      },
+      computed:{
+        filpersons(){
+          return this.persons.filter((p)=>{
+            return p.name.indexOf(this.keyWord) !== -1
+          }
+          )
+        }
+      }
+      // keyword绑定了输入框，
+    })
+
+  </script>
+</body>
+
+</html>
